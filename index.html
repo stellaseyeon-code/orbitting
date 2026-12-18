@@ -525,6 +525,11 @@ article button{border-bottom:1px solid #eee;padding:13px 0;width:100%}
 .p.hot+.core:before{transform:scale(1.13) rotate(-4deg)}
 .p.hot:active+.core:before{transform:scale(.79)}
 @media(prefers-reduced-motion:reduce){.core:before{transition:none}.p.hot+.core:before{transform:none}}
+#info{pointer-events:none;display:grid;place-items:center}
+.caption{grid-area:1/1;display:inline-flex;align-items:baseline;gap:.78em}
+.caption time{opacity:.76}
+.caption b{font-weight:400;opacity:.5}
+@media(max-aspect-ratio:6/5),(max-width:900px){#info{font-size:min(3.32cqw,14px)}}
 </style><section><header><nav><button onclick="list(1)">Thoughts</button><button onclick="list(2)">Works</button><button onclick="list(3)">Fragments</button></nav><button onclick="list(0)">Index ↗</button></header><main id="stage"></main><footer><nav class="arrows"><button aria-label="Previous year" onclick="swap()">‹</button><span id="yr"></span><button aria-label="Next year" onclick="swap()">›</button></nav><button id="latest" onclick="read(0)"></button></footer></section><dialog id="reader"></dialog><script>
 const data=[['12.17','Thoughts','The shape of a question','What happens to a question when I keep it open for a whole year?'],['12.09','Works','A second Earth','I drew two versions of the same coastline today. One records what happened. The other asks what could happen.'],['11.28','Fragments','Blue hour','The last light on the windows stayed a little longer than the light in the sky.'],['10.04','Works','An atlas of small things','A collection of discarded drawings, arranged by the mistakes I kept making.'],['08.18','Thoughts','On remembering','I remember the walk home better than the reason I went out.'],['07.22','Fragments','A line left unfinished','I put my pen down where the circle should have closed.'],['05.16','Thoughts','The distance between ideas','Two notes, written months apart, ended with the same question.'],['03.09','Works','Paper planets','I tried drawing an orbit without lifting the pencil.'],['01.13','Fragments','First light','A blank page on the desk, a moving patch of sun.']];
 const past=data.map((d,i)=>[['12.24','11.12','10.21','09.14','08.01','06.17','04.11','02.16','01.04'][i],d[1],['The first draft','A study in lines','Window light','Sketchbook one','On repetition','Half a page','Small beginnings','In pencil','New paper'][i],'An earlier note from my sketchbook.']);const current=data.slice();let n=0,year=2026,html='',ink='',accent='';
@@ -597,9 +602,39 @@ function bindInk(button){
 }
 document.querySelectorAll('header button').forEach(bindInk)
 const sprites=[1,2,5,7,6,3,8,4,0],sizes=[64,40,52,94,61,45,78,100,69]
+let captionTimer,captionNode
+function retireCaption(){
+ const node=captionNode
+ if(!node)return
+ captionNode=null
+ if(reduce.matches){node.remove();return}
+ const now=getComputedStyle(node)
+ const start={opacity:now.opacity,transform:now.transform,filter:now.filter}
+ node.getAnimations().forEach(a=>a.cancel())
+ node.animate([start,{opacity:0,transform:'translateY(-5px)',filter:'blur(2px)'}],
+ {duration:155,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>node.remove()
+}
+function previewCaption(i,note){
+ clearTimeout(captionTimer)
+ if(captionNode?.dataset.key===date(i))return
+ const switching=!!captionNode
+ retireCaption()
+ const node=document.createElement('span')
+ captionNode=node
+ node.className='caption';node.dataset.key=date(i)
+ node.innerHTML='<time></time><b>/</b><span></span>'
+ node.firstChild.textContent=date(i);node.lastChild.textContent=title(i)
+ document.getElementById('info').append(node)
+ if(!note)drawInk(node)
+ if(!reduce.matches)node.animate([
+ {opacity:0,transform:'translateY(8px)',filter:'blur(3px)'},
+ {opacity:1,transform:'translateY(0)',filter:'blur(0px)'}],
+ {duration:335,delay:switching?70:0,easing:'cubic-bezier(.22,.72,.18,1)',fill:'backwards'})
+}
 const compact=matchMedia('(max-aspect-ratio:6/5),(max-width:900px)')
 function swap(){year=4051-year;data.splice(0,9,...(year===2026?current:past));draw()}
 function draw(){
+clearTimeout(captionTimer);captionNode=null;
 let m=compact.matches,rx=m?409:445,ry=m?409:274,cy=m?500:421,cx=m?500:700,W=2*cx,H=m?1000:840,r=m?0:Math.PI/18
 yr.textContent=year+' · Demo';latest.innerHTML=title(0)+'  <span style="font:18px D">↗</span>'
 bindInk(latest);stage.innerHTML='<img alt="orbitting" src="'+logoSrc+'"><svg viewBox="0 0 '+W+' '+H+'"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+(m?0:10)+' '+cx+' '+cy+')" stroke="#94969c" stroke-width="1" fill="none"/></svg><div id="info"></div>'
@@ -609,8 +644,8 @@ let a=m?[-13,-39,-65,-94,-140,-177,135,72,23][i]*Math.PI/180:(day(i)/365*2*Math.
 let x=rx*Math.sin(a),y=-ry*Math.cos(a)
 let planet,note;function put(cls,X,Y,txt,tilt=0){let b=document.createElement('button');b.className=cls;b.style.cssText='left:'+100*X/W+'%;top:'+100*Y/H+'%;--rot:'+tilt+'deg';b.textContent=txt;b.setAttribute('aria-label',date(i)+' '+title(i));b.onclick=()=>read(i);if(cls==='note'){note=document.createElement('span');note.className='inkTarget';note.textContent=txt;b.replaceChildren(note)}
 else{planet=b;let tile=sprites[i];b.style.setProperty('--tile',(tile%3*50)+'% '+(Math.floor(tile/3)*50)+'%');b.style.setProperty('--units',sizes[i])}
-b.onmouseenter=b.onfocus=()=>{planet.classList.add('hot');info.textContent=date(i)+'  /  '+title(i);drawInk(note||info)}
-b.onmouseleave=b.onblur=()=>{planet.classList.remove('hot');erase(note||info);info.textContent=''}
+b.onmouseenter=b.onfocus=()=>{planet.classList.add('hot');previewCaption(i,note);if(note)drawInk(note)}
+b.onmouseleave=b.onblur=()=>{planet.classList.remove('hot');if(note)erase(note);clearTimeout(captionTimer);captionTimer=setTimeout(retireCaption,65)}
 stage.append(b)
 if(b===planet){
  const core=document.createElement('span')
