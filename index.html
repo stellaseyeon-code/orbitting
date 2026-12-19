@@ -945,6 +945,17 @@ footer{justify-content:center}
 #list[data-page=Journal] img{width:100%}
 #list[data-page=Journal] .tabs{margin-top:24px}
 }
+#list.topics h1{margin-bottom:44px}
+#list .topic{min-height:clamp(86px,11vh,126px);letter-spacing:-.035em}
+#list .topic:first-of-type{border-top:1px solid #e2e4ea}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+#list.topics[data-page=Journal]{display:grid;padding:0;gap:10px}
+#list.topics[data-page=Journal] aside{position:static;width:min(64vw,29svh);margin:auto}
+#list.topics h1{margin-bottom:18px}
+#list .topic{min-height:clamp(62px,8svh,84px);font-size:30px}
+#list[data-page=Journal]:not(.topics) h1{font-size:clamp(29px,8vw,40px)}
+#list .tabs{gap:0;justify-content:space-between;font-size:clamp(11px,3.3vw,14px)}
+}
 </style><div id=frame><header><button class=brand aria-label="orbitting home" onclick="home()"></button><nav id=navBar></nav></header>
 <main id=list></main>
 <footer><button id="yearBtn" aria-label="Switch sample year" onclick="swapYear()"><span id="yy">2026</span> · Demo ⇄</button></footer></div>
@@ -1002,21 +1013,23 @@ function rows(){
 }
 function go(c,g='',reset=true){
  page=c;group=g;if(reset)term=''
- list.dataset.page=c;highlight()
- let title=c==='Journal'?'Journal':c==='Archive'?year:g||c
- let text='<small>'+(c==='Journal'?'LATEST ENTRIES':c.toUpperCase())+'　/　'+year+'</small><h1>'+title+'</h1>'
+ list.dataset.page=c;list.classList.toggle('topics',c==='Journal'&&!g);highlight()
+ let title=c==='Journal'?g||'Journal':c==='Archive'?year:g||c
+ let text='<small>'+(c==='Journal'?'ORBITTING':c.toUpperCase())+'　/　'+year+'</small><h1>'+title+'</h1>'
  let visual='<aside><img alt=""></aside>'
- if(c==='Journal')text+='<div class="tabs">'+['','Thoughts','Works','Fragments'].map(v=>'<button aria-pressed="'+(v===g)+'" onclick="go(\'Journal\',\''+v+'\')">'+(v||'All')+'</button>').join('')+'</div>'
+ if(c==='Journal'&&g)text+='<div class="tabs">'+['','Thoughts','Works','Fragments'].map(v=>'<button aria-pressed="'+(v===g)+'" onclick="go(\'Journal\',\''+v+'\')">'+(v||'← Topics')+'</button>').join('')+'</div>'
  if(c==='Archive'){
  text+='<select aria-label="Month" onchange="month=Number(this.value);rows()">'+months.map((m,j)=>'<option value="'+(j+1)+'" '+(month===j+1?'selected':'')+'>'+m+'</option>').join('')+'</select>'
  }
  if(c==='Search')text+='<input type="search" aria-label="Search entries" placeholder="Search titles, dates, notes…" oninput="term=this.value;rows()">'
- if(c==='Collections'&&!g)text+=['Thoughts','Works','Fragments'].map((v,j)=>'<button class="row series" onfocus="preview('+[7,8,17][j]+')" onmouseenter="preview('+[7,8,17][j]+')" onclick="go(\'Collections\',\''+v+'\')">'+v+'<small>03　↗</small></button>').join('')
+ if(c==='Journal'&&!g)text+=['Thoughts','Works','Fragments'].map((v,j)=>`<button class="row series topic" onfocus="preview(${[1,2,4][j]})" onmouseenter="preview(${[1,2,4][j]})" onclick="go('Journal','${v}')"><span>${v}</span><small>${num(data.filter(d=>d[1]===v).length)}　↗</small></button>`).join('')
+ else if(c==='Collections'&&!g)text+=['Thoughts','Works','Fragments'].map((v,j)=>'<button class="row series" onfocus="preview('+[7,8,17][j]+')" onmouseenter="preview('+[7,8,17][j]+')" onclick="go(\'Collections\',\''+v+'\')">'+v+'<small>03　↗</small></button>').join('')
  else text+=(c==='Collections'?'<button onclick="go(\'Collections\')">← All collections</button>':'')+'<div class="results" aria-live="polite"></div>'
  let panel='<section>'+text+'</section>'
  list.innerHTML=c==='Collections'?visual+panel:panel+visual
  if(c==='Search'){let input=list.querySelector('input');input.value=term;input.focus({preventScroll:true})}
- if(c==='Collections'&&!g)preview(7);else rows()
+ if(c==='Journal'&&!g){preview(1);list.querySelectorAll('.topic span').forEach(bindInk)}
+ else if(c==='Collections'&&!g)preview(7);else rows()
  ease(list,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}])
  if(reset)window.scrollTo(0,0)
 }
