@@ -1015,9 +1015,10 @@ function rows(){
  if(!ids.length)target.innerHTML='<p class="empty">'+(page==='Archive'?'No entries this month.':'No matching entries in '+year+'.')+'</p>'
  target.querySelectorAll('button').forEach(b=>{
  let i=+b.dataset.i
- b.onfocus=b.onmouseenter=()=>preview(pic(i));b.onclick=()=>readEntry(i,b);bindInk(b.children[1])
+ b.onclick=()=>readEntry(i,b);bindInk(b.children[1])
  })
- preview(page==='Archive'?6:page==='Search'&&!term?20:ids.length?pic(ids[0]):10)
+ const cover=page==='Collections'?{Thoughts:7,Works:8,Fragments:17}[group]:null
+ preview(cover|| (page==='Archive'?6:page==='Search'&&!term?20:ids.length?pic(ids[0]):10))
 }
 function go(c,g='',reset=true){
  page=c;group=g;if(reset)term=''
@@ -1031,20 +1032,13 @@ function go(c,g='',reset=true){
  }
  if(c==='Search')text+='<input type="search" aria-label="Search entries" placeholder="Search titles, dates, notes…" oninput="term=this.value;rows()">'
  if(c==='Journal'&&!g)text+=['Thoughts','Works','Fragments'].map((v,j)=>`<button class="row series topic" onclick="go('Journal','${v}')"><span>${v}</span><small>${num(data.filter(d=>d[1]===v).length)}　↗</small></button>`).join('')
- else if(c==='Collections'&&!g)text+=['Thoughts','Works','Fragments'].map((v,j)=>'<button class="row series" onfocus="preview('+[7,8,17][j]+')" onmouseenter="preview('+[7,8,17][j]+')" onclick="go(\'Collections\',\''+v+'\')">'+v+'<small>03　↗</small></button>').join('')
+ else if(c==='Collections'&&!g)text+=['Thoughts','Works','Fragments'].map((v,j)=>'<button class="row series" onclick="go(\'Collections\',\''+v+'\')">'+v+'<small>03　↗</small></button>').join('')
  else text+=(c==='Collections'?'<button onclick="go(\'Collections\')">← All collections</button>':'')+'<div class="results" aria-live="polite"></div>'
- if(c==='Journal'&&!g)visual='<aside class="canvas" aria-hidden="true"><div class="layer show"><div id="wash"></div><div id="seal"></div></div>'+[1,2,4].map(n=>'<img class="layer" src="'+pictures[n-1]+'" alt="">').join('')+'</aside>'
+ if(c==='Journal'&&!g)visual='<aside class="canvas" aria-hidden="true"><div class="layer show"><div id="wash"></div><div id="seal"></div></div></aside>'
  let panel='<section>'+text+'</section>'
  list.innerHTML=c==='Collections'?visual+panel:panel+visual
  if(c==='Search'){let input=list.querySelector('input');input.value=term;input.focus({preventScroll:true})}
- if(c==='Journal'&&!g){const layers=list.querySelectorAll('.layer')
- const show=k=>layers.forEach((el,i)=>el.classList.toggle('show',i===k))
- list.querySelectorAll('.topic').forEach((b,i)=>{
- bindInk(b.querySelector('span'))
- b.onmouseenter=()=>show(i+1)
- b.onmouseleave=b.onblur=()=>show(0)
- b.onfocus=()=>{if(b.matches(':focus-visible'))show(i+1)}
- })}
+ if(c==='Journal'&&!g)list.querySelectorAll('.topic span').forEach(bindInk)
  else if(c==='Collections'&&!g)preview(7);else rows()
  ease(list,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}])
  if(reset)window.scrollTo(0,0)
