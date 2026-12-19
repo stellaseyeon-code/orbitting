@@ -496,10 +496,10 @@ h1{font:normal clamp(64px,6.55vw,120px)/.99 S,Georgia;margin:28px 0 40px;letter-
 #main.orbit{grid-template-columns:100%} .orbit #art{margin:0;width:min(36vw,48vh)}.orbit #rail{display:block}.orbit #copy{display:none}
 #caption{display:none}.orbit #caption{display:block;position:absolute;bottom:0;left:50%;transform:translateX(-50%);color:var(--ink);white-space:nowrap;font:26px H}
 .steps,.controls{gap:16px}.steps button{font:23px D;width:42px;text-align:center}.controls button{font-size:14px;color:#797b80}.controls button.sel{color:var(--ink)}.controls button.sel:before{content:'●';font-size:9px;margin-right:7px;vertical-align:2px}.controls{gap:24px}footer small{color:#737680}
-#list{width:min(820px,95%);margin:auto;padding:35px 0}#list h1{font-size:64px}#list button{display:grid;align-items:center;grid-template-columns:18% 1fr auto;width:100%;border-top:1px solid #ddd;padding:16px 0;font:29px S}
+#oldlist{width:min(820px,95%);margin:auto;padding:35px 0}#oldlist h1{font-size:64px}#oldlist button{display:grid;align-items:center;grid-template-columns:18% 1fr auto;width:100%;border-top:1px solid #ddd;padding:16px 0;font:29px S}
 dialog{width:100%;height:100%;max-width:none;max-height:none;padding:6vh 7vw;border:0;color:inherit}dialog::backdrop{background:none}article{width:min(740px,100%);margin:12vh auto}article p{font:clamp(24px,2.5vw,40px)/1.45 S}article h1{font-size:clamp(50px,7vw,95px)}article small{color:var(--ink)}[hidden]{display:none!important}
-@media(max-width:800px),(max-aspect-ratio:1/1){#frame{grid-template-rows:82px 1fr 76px;padding:0 6vw}.brand{width:100px;background-size:204%;background-position:50% 85%}nav{gap:15px}nav button{font-size:13px}#main{grid-template-columns:1fr;align-content:center;gap:3vh}#art{grid-row:1;margin:0;width:min(67vw,38svh)}#copy{padding:0;text-align:center}.meta,#open{justify-content:center}#open{margin:auto}.meta:after{display:none}h1{font-size:clamp(44px,11vw,80px);margin:15px 0}#open span{font-size:24px}.orbit #art{width:min(50vw,55svh)}.orbit #caption{font-size:20px;bottom:6%}.steps,.controls{gap:9px}.steps button{width:28px}footer small{display:none}#list button{font-size:21px;grid-template-columns:25% 1fr auto}#list small{font-size:10px}}
-@media(max-width:510px){#frame{grid-template-rows:102px 1fr 76px}header{flex-direction:column;justify-content:center;gap:4px}nav{width:100%;justify-content:space-around}.orbit #rail:before{inset:6% -34%}#list button small:last-child{display:none}.orbit #caption{white-space:normal;width:100%;text-align:center}}
+@media(max-width:800px),(max-aspect-ratio:1/1){#frame{grid-template-rows:82px 1fr 76px;padding:0 6vw}.brand{width:100px;background-size:204%;background-position:50% 85%}nav{gap:15px}nav button{font-size:13px}#main{grid-template-columns:1fr;align-content:center;gap:3vh}#art{grid-row:1;margin:0;width:min(67vw,38svh)}#copy{padding:0;text-align:center}.meta,#open{justify-content:center}#open{margin:auto}.meta:after{display:none}h1{font-size:clamp(44px,11vw,80px);margin:15px 0}#open span{font-size:24px}.orbit #art{width:min(50vw,55svh)}.orbit #caption{font-size:20px;bottom:6%}.steps,.controls{gap:9px}.steps button{width:28px}footer small{display:none}#oldlist button{font-size:21px;grid-template-columns:25% 1fr auto}#oldlist small{font-size:10px}}
+@media(max-width:510px){#frame{grid-template-rows:102px 1fr 76px}header{flex-direction:column;justify-content:center;gap:4px}nav{width:100%;justify-content:space-around}.orbit #rail:before{inset:6% -34%}#oldlist button small:last-child{display:none}.orbit #caption{white-space:normal;width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.inkLine path{stroke-dashoffset:0}}
 /*Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
 
@@ -902,6 +902,47 @@ body:has(#reader:not([hidden])){overflow:hidden}
 @media(max-width:510px){#rail{--rail:6%}#yearBtn{font-size:10px}.controls{gap:10px}.steps{gap:3px}.steps button{width:26px}.mono{font-size:10px}footer{gap:6px}#caption{bottom:1%}}
 @media(max-width:360px){#frame{padding:0 3vw}.controls button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#list,#reader article{width:94%;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:32px 0}
+#reader article{width:100%;min-height:76svh}
+#list h1{font:normal clamp(46px,5vw,86px)/1.1 P;margin:14px 0 26px;letter-spacing:-.045em}
+#list small,#entry small{font:11px M,monospace;letter-spacing:.06em;color:var(--ink)}
+#list img,#entry img{display:block;width:min(100%,62svh);margin:auto;aspect-ratio:1;object-fit:contain}
+#list section{min-width:0}
+#list .row{display:grid;width:100%;grid-template-columns:59px 1fr auto;gap:8px;align-items:center;border-bottom:1px solid #e2e4ea;min-height:clamp(46px,6vh,74px);font:clamp(19px,1.85vw,32px) S}
+#list .row small:last-child{color:#636778;letter-spacing:0}
+#list .row:hover,#list .row:focus-visible,nav [aria-pressed=true],#list [aria-pressed=true]{color:var(--ink)}
+.tabs{display:flex;gap:5%;font-size:14px;color:#626574;margin-bottom:12px}
+#list input{width:100%;border:none;border-bottom:1px solid #abb0be;font:26px S;padding:10px 0;margin:0 0 12px;outline-color:var(--ink)}
+#list .series{font:clamp(30px,3vw,56px) P;min-height:82px;grid-template-columns:1fr auto}
+#list h2{font:32px S;margin:18px 0 6px}
+#ring{position:relative;width:90%;margin:10% auto;aspect-ratio:1.18}
+#ring:before{content:'';position:absolute;inset:0;border:1px solid #989eb2;border-radius:50%;transform:rotate(-19deg)}
+#ring img{width:60%;position:absolute;inset:0}
+#ring button{position:absolute;transform:translate(-50%,-50%);width:44px;border-radius:50%;font:12px M;text-align:center}
+#ring button span{padding:5px;background:white;border-radius:50%}
+#ring button[aria-pressed=true] span,#ring button:hover span{background:#2445ae;color:white;padding:9px}
+#list .empty{color:#676c79;font:22px S}
+body:has(#list:not([hidden])) .steps{visibility:hidden}
+body:has(#list:not([hidden])) .controls .sel{color:inherit}
+body:has(#list:not([hidden])) .controls .sel:before{display:none}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+#list,#reader article{grid-template-columns:100%;gap:22px;padding:16px 0;width:100%;align-content:center}
+#list figure,#list aside{grid-row:1}
+#list img,#entry img{width:min(65vw,30svh)}
+#ring{width:min(81vw,360px);margin:24px auto}
+#list h1{font-size:40px;margin:6px 0 10px}
+#list .row{grid-template-columns:42px 1fr auto;font-size:19px}
+#list .series{grid-template-columns:1fr auto;font-size:26px;min-height:60px}
+#list .row small{font-size:9px}
+#entry h1{font-size:39px;margin:14px 0}
+.tabs{font-size:13px}
+}
+#list input:focus{outline:none;border-bottom:2px solid var(--ink)}
+@media(min-width:801px) and (orientation:landscape){
+#list{padding:8px 0}
+#list .results .row{min-height:clamp(44px,5.3svh,74px)}
+#list h1{margin-bottom:18px}
+}
 </style><div id=frame><header><button class=brand aria-label="orbitting home" onclick="home()"></button><nav id=navBar></nav></header>
 <main id=main><div id=copy></div><div id=art><div id=wash></div><button id=seal aria-label="Explore orbit"></button><div id=rail></div></div><button id=caption></button></main>
 <section hidden id=list></section>
@@ -931,19 +972,62 @@ function bindInk(button){
  button.onmouseleave=button.onblur=()=>erase(t)
 }
 
-const past=data.map((d,i)=>[['12.24','11.12','10.21','09.14','08.01','06.17','04.11','02.16','01.04'][i],d[1],['The first draft','A study in lines','Window light','Sketchbook one','On repetition','Half a page','Small beginnings','In pencil','New paper'][i],'An earlier note from my sketchbook.']);const current=data.slice();let year=2026;let pos=0,around=false,cat='',active=data.map((_,i)=>i)
+const past=data.map((d,i)=>[['12.24','11.12','10.21','09.14','08.01','06.17','04.11','02.16','01.04'][i],d[1],['The first draft','A study in lines','Window light','Sketchbook one','On repetition','Half a page','Small beginnings','In pencil','New paper'][i],['I crossed out the opening sentence. The second one had been waiting for its turn.','I traced the route to the studio with my eyes shut. Every corner came out round.','잠깐 고개를 들었을 때 창문 네 개가 같은 빛으로 물들었다.','A blue thumbprint on page one. I kept it as the title.','매일 같은 길을 걸었다. 오늘은 한 번도 보지 못한 계단을 발견했다.','I folded the paper in two and sent only the left half.','I drew a dot where the morning began.','지우고 나면 종이에 남는 얕은 선들이 더 좋았다.','A fresh sheet, still curled at the corners.'][i]]);const current=data.slice();let year=2026;let pos=0,around=false,cat='',active=data.map((_,i)=>i)
 const low=matchMedia('(prefers-reduced-motion: reduce)'),num=n=>String(n).padStart(2,'0')
 function ease(el,frames,d=450){return el.animate(frames,{duration:low.matches?0:d,easing:'cubic-bezier(.22,.72,.2,1)'})}
-const categories=['Thoughts','Works','Fragments','Index']
-categories.forEach(c=>{const btn=document.createElement('button');btn.textContent=c;btn.onclick=()=>filter(c);navBar.append(btn);bindInk(btn)})
-function filter(c,keep=false){
- cat=keep?c:(cat===c?'':c);active=data.map((_,i)=>i).filter(i=>!cat||cat==='Index'||data[i][1]===cat)
- ;[...navBar.children].forEach((b,i)=>b.setAttribute('aria-pressed',cat===categories[i]))
- pos=0;list.hidden=true;mode(around)
- if(cat==='Index'){list.hidden=false;main.hidden=true;list.innerHTML='<h1>Index</h1>'+data.map((d,i)=>'<button onclick="readEntry('+i+',this)"><small>'+d[0]+'</small>'+d[2]+'<small>'+d[1]+'</small></button>').join('');ease(list,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}])}
+const categories=['Journal','Archive','Collections','Search'], pictures=["art/watercolor-01.png", "art/watercolor-02.png", "art/watercolor-03.png", "art/watercolor-04.png", "art/watercolor-05.png", "art/watercolor-06.png", "art/watercolor-07.png", "art/watercolor-08.png", "art/watercolor-09.png", "art/watercolor-10.png", "art/watercolor-11.png", "art/watercolor-12.png", "art/watercolor-13.png", "art/watercolor-14.png", "art/watercolor-15.png", "art/watercolor-16.png", "art/watercolor-17.png", "art/watercolor-18.png", "art/watercolor-19.png", "art/watercolor-20.png"]
+const pic=i=>(year===2026?[1,2,4,8,3,9,13,15,10]:[18,11,12,19,16,14,5,17,20])[i]
+const months='January February March April May June July August September October November December'.split(' ')
+let page='',month=12,term='',group=''
+categories.forEach(c=>{const btn=document.createElement('button');btn.textContent=c;btn.onclick=()=>go(c);navBar.append(btn);bindInk(btn)})
+function highlight(){[...navBar.children].forEach((b,i)=>b.setAttribute('aria-pressed',page===categories[i]))}
+function home(){pos=0;mode(false)}
+function preview(n){
+ const im=list.querySelector('img')
+ if(im.dataset.n==n)return
+ im.dataset.n=n;im.src=pictures[n-1]
+ ease(im,[{opacity:.16,transform:'scale(.96) translateY(6px)'},{opacity:1,transform:'none'}],510)
 }
-function home(){around=false;filter('')}
-function mode(v){
+function rows(){
+ let ids=data.map((d,i)=>i).filter(i=>page==='Archive'?+data[i][0].slice(0,2)===month:page==='Search'?data[i].join(' ').toLowerCase().includes(term.toLowerCase().trim()):!group||data[i][1]===group)
+ const target=list.querySelector('.results')
+ target.innerHTML=ids.map(i=>'<button class="row" data-i="'+i+'"><small>'+data[i][0]+'</small><span>'+data[i][2]+'</span><small>'+data[i][1]+' ↗</small></button>').join('')+''
+ if(!ids.length)target.innerHTML='<p class="empty">'+(page==='Archive'?'No entries this month.':'No matching entries in '+year+'.')+'</p>'
+ target.querySelectorAll('button').forEach(b=>{
+ let i=+b.dataset.i
+ b.onfocus=b.onmouseenter=()=>preview(pic(i));b.onclick=()=>readEntry(i,b);bindInk(b.children[1])
+ })
+ preview(page==='Archive'?6:page==='Search'&&!term?20:ids.length?pic(ids[0]):10)
+}
+function go(c,g='',reset=true){
+ page=c;group=g;if(reset)term=''
+ main.hidden=true;list.hidden=false;highlight()
+ let title=c==='Journal'?'In orbit':c==='Archive'?year:g||c
+ let text='<small>'+c.toUpperCase()+'　/　'+year+'</small><h1>'+title+'</h1>'
+ let visual='<aside><img alt=""></aside>'
+ if(c==='Journal')text+='<div class="tabs">'+['','Thoughts','Works','Fragments'].map(v=>'<button aria-pressed="'+(v===g)+'" onclick="go(\'Journal\',\''+v+'\')">'+(v||'All')+'</button>').join('')+'</div>'
+ if(c==='Archive'){
+ text+='<h2>'+months[month-1]+'</h2>'
+ visual='<aside><div id="ring"><img alt="">'+months.map((m,j)=>{
+ let a=(j+1)*Math.PI/6-Math.PI/2,x=50*Math.cos(a),y=50*Math.sin(a)
+ return '<button aria-label="'+m+'" aria-pressed="'+(j+1===month)+'" style="left:'+(50+x*.946+y*.276)+'%;top:'+(50-x*.384+y*.946)+'%" onclick="chooseMonth('+(j+1)+')"><span>'+num(j+1)+'</span></button>'
+ }).join('')+'</div></aside>'
+ }
+ if(c==='Search')text+='<input type="search" aria-label="Search entries" placeholder="Search titles, dates, notes…" oninput="term=this.value;rows()">'
+ if(c==='Collections'&&!g)text+=['Thoughts','Works','Fragments'].map((v,j)=>'<button class="row series" onfocus="preview('+[7,8,17][j]+')" onmouseenter="preview('+[7,8,17][j]+')" onclick="go(\'Collections\',\''+v+'\')">'+v+'<small>03　↗</small></button>').join('')
+ else text+=(c==='Collections'?'<button onclick="go(\'Collections\')">← All collections</button>':'')+'<div class="results" aria-live="polite"></div>'
+ let panel='<section>'+text+'</section>'
+ list.innerHTML=c==='Collections'?visual+panel:panel+visual
+ if(c==='Search'){let input=list.querySelector('input');input.value=term;input.focus({preventScroll:true})}
+ if(c==='Collections'&&!g)preview(7);else rows()
+ ease(list,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}])
+ if(reset)window.scrollTo(0,0)
+}
+function chooseMonth(m){
+ month=m;list.querySelector('h2').textContent=months[m-1]
+ list.querySelectorAll('#ring button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===m));rows()
+}
+function mode(v){page='';highlight();window.scrollTo(0,0);
  const before=art.getBoundingClientRect()
  if(!list.hidden&&cat==='Index'){cat='';[...navBar.children].forEach(b=>b.setAttribute('aria-pressed','false'))}
  around=v;list.hidden=true;main.hidden=false;main.classList.toggle('orbit',v);orbit.classList.toggle('sel',v);journal.classList.toggle('sel',!v)
@@ -966,7 +1050,7 @@ function render(){
 }
 function step(by){if(!list.hidden)mode(false);pos=(pos+by+active.length)%active.length;render()}
 seal.onclick=()=>mode(!around)
-function swapYear(){year=4051-year;data.splice(0,9,...(year===2026?current:past));yy.textContent=year;filter(cat,true)}
+function swapYear(){year=4051-year;data.splice(0,9,...(year===2026?current:past));yy.textContent=year;if(page)go(page,group,false);else mode(around)}
 const view=document.querySelector('#frame'),drop=fx.firstElementChild
 let p=0,request=0,trigger,source,box,dest
 function measure(){
@@ -1009,7 +1093,7 @@ function readEntry(i,origin,focus){
  if(!reader.hidden)return
  trigger=focus||origin;source=origin
  const d=data[i]
- entry.innerHTML='<small>'+year+'.'+d[0]+'　　 /　　 '+d[1].toUpperCase()+'</small><h1 id="entryTitle">'+d[2]+'</h1><div class="rule"></div><p>'+d[3]+'</p><small class="sample">SAMPLE ENTRY</small>'
+ entry.innerHTML='<img alt=""><div><small>'+year+'.'+d[0]+'　　 /　　 '+d[1].toUpperCase()+'</small><h1 id="entryTitle">'+d[2]+'</h1><div class="rule"></div><p>'+d[3]+'</p><small class="sample">SAMPLE ENTRY</small></div>';entry.querySelector('img').src=pictures[pic(i)-1]
  reader.hidden=false;reader.scrollTop=0;entry.style.translate='none';view.inert=true
  measure();run(1)
 }
@@ -1020,6 +1104,7 @@ function closeEntry(){
 }
 onkeydown=e=>{
  if(!reader.hidden){if(e.key==='Escape')closeEntry();return}
+ if(!list.hidden)return
  if(['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)
 }
 mode(false)
